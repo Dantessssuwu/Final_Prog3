@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Song {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  title           String
+  artist          String
+  album           String?
+  year            Int?
+  duration        Int
+  releaseDate     DateTime?
+  releaseTime     String?
+  description     String?
+  contactEmail    String?
+  genre           String?
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model Playlist {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String?
+  songIds     String[]
+  createdAt   DateTime @default(now())
+}
+
+model User {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(user)
+  createdAt    DateTime @default(now())
+}
+
+enum Role {
+  admin
+  user
+}

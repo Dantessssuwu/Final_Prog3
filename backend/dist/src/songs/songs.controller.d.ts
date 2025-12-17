@@ -1,0 +1,87 @@
+import { CreateSongDto } from './dto/create-song.dto';
+import { UpdateSongDto } from './dto/update-song.dto';
+import { SongsService } from './songs.service';
+export declare class SongsController {
+    private readonly songsService;
+    constructor(songsService: SongsService);
+    findAll(artist?: string, title?: string): Promise<{
+        id: string;
+        title: string;
+        artist: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }[]>;
+    findOne(id: string): Promise<{
+        id: string;
+        title: string;
+        artist: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    create(dto: CreateSongDto): Promise<{
+        id: string;
+        title: string;
+        artist: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    update(id: string, dto: UpdateSongDto): Promise<{
+        id: string;
+        title: string;
+        artist: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    remove(id: string): Promise<{
+        id: string;
+        title: string;
+        artist: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+}

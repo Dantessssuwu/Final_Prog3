@@ -1,0 +1,93 @@
+import { PrismaService } from '../prisma/prisma.service';
+import { CreateSongDto } from './dto/create-song.dto';
+import { UpdateSongDto } from './dto/update-song.dto';
+export declare class SongsService {
+    private readonly prisma;
+    constructor(prisma: PrismaService);
+    create(dto: CreateSongDto): Promise<{
+        id: string;
+        createdAt: Date;
+        artist: string;
+        title: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        updatedAt: Date;
+    }>;
+    findAll(filters?: {
+        artist?: string;
+        title?: string;
+    }): Promise<{
+        id: string;
+        createdAt: Date;
+        artist: string;
+        title: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        updatedAt: Date;
+    }[]>;
+    findOne(id: string): Promise<{
+        id: string;
+        createdAt: Date;
+        artist: string;
+        title: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        updatedAt: Date;
+    }>;
+    update(id: string, dto: UpdateSongDto): Promise<{
+        id: string;
+        createdAt: Date;
+        artist: string;
+        title: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        updatedAt: Date;
+    }>;
+    softDelete(id: string): Promise<{
+        id: string;
+        createdAt: Date;
+        artist: string;
+        title: string;
+        album: string | null;
+        year: number | null;
+        duration: number;
+        releaseDate: Date | null;
+        releaseTime: string | null;
+        description: string | null;
+        contactEmail: string | null;
+        genre: string | null;
+        active: boolean;
+        updatedAt: Date;
+    }>;
+    private ensureExists;
+    private mapCreateDtoToData;
+    private mapUpdateDtoToData;
+}
